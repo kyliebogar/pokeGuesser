@@ -1,0 +1,6 @@
+
+
+
+-fix image paths in the pokemon class 
+-fix images in general? (maybe will be fixed when above is done..) 
+

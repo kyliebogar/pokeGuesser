@@ -25,7 +25,7 @@ alolans = []
 hisuians = []
 galarians = []
 
-# The follwing line checks the state oof the window, if the window is active,
+# The follwing line checks the state of the window, if the window is active,
 # it continues inside the if statement
 from pygame import mixer
 if 'normal' == root.state():
@@ -38,8 +38,6 @@ if 'normal' == root.state():
 
 
 root.config(background="#FFCB05")
-
-
 
 for i in range(len(CPOKEDICT) - 1):
     if 'Alolan' in str(CPOKEDICT[i][3]):
@@ -150,15 +148,15 @@ class Pokemon():
         self.type1 = type1
         self.type2 = type2
         self.color = color
-        self.has_mega = 'None' # initialize mega, regional, specialevolve, and dualtype to No, update later
-        self.has_regional = 'None'
-        self.specialevolve = 'Nope'
-        self.dualtype = 'Nope'
+        self.has_mega = 'N/A' # initialize mega, regional, specialevolve, and dualtype to No, update later
+        self.has_regional = 'N/A'
+        self.specialevolve = 'N/A'
+        self.dualtype = 'N/A'
 
         if legs == 'y':
             self.legs = "Legs" # if it has legs, say so!
         else:
-            self.legs = "Nope"
+            self.legs = "N/A"
         # self.dualtype
         if not (type(type2) == float and math.isnan(type2)) == True:
              self.dualtype = 'Dual Type' # if the second type value isn't NaN, it's dual type
@@ -186,18 +184,20 @@ class Pokemon():
             if self.name == i:
                 self.has_mega = 'Mega' # and megas!
 
+	#SETTING IMAGES 
+        self.image = 'pokeimages/';
         #specific file paths
         if 'Alolan' in self.name: # alolan file paths
-            self.image ='Alolan'+' '+self.name.split(' ')[0]+'/'+'Alolan'+' '+self.name.split(' ')[0] + '_new.png'
+            self.image +=Alolan_'+self.name.split(' ')[0] + '_new.png'
         elif 'Hisuian' in self.name: # hisuian file paths
-            self.image = 'Hisuian' + ' ' + self.name.split(' ')[0] + '/' + 'Hisuian' + ' ' + self.name.split(' ')[0] + '_new.png'
+            self.image  += 'Hisuian_' + self.name.split(' ')[0] + '_new.png'
         elif 'Galarian' in self.name: # galarian file paths
-            self.image = 'Galarian' + ' ' + self.name.split(' ')[0] + '/' + 'Galarian' + ' ' + self.name.split(' ')[0] + '_new.png'
+            self.image += 'Galarian' + '_' + self.name.split(' ')[0] + '_new.png'
         elif 'Mega' in self.name: # mega file paths
-            self.image = 'Mega' + ' ' + self.name.split(' ')[0] + '/' + 'Mega' + ' ' + self.name.split(' ')[0] + '_new.png'
+            self.image = += 'Mega' + '_' + self.name.split(' ')[0] + '_new.png'
         # Specific pokemon with weird names
         elif 'Deerling' in self.name:
-            self.image = 'Deerling/Deerling_new.png'
+            self.image +=Deerling_new.png'
         elif 'Vivillon' in self.name:
             self.image = 'Vivillion/Vivillon_new.png'
         elif 'Pumpkaboo' in self.name:
@@ -231,7 +231,7 @@ class Pokemon():
         elif self.name == 'Terapagos (Stellar)':
             self.image = 'Terapagos/Terapagos_new.png'
         else:         # Standard file path
-            self.image = self.name + '/' + self.name + '_new' + '.png'
+            self.image += self.name + '_new' + '.png'
 
     def describe(self):
         print("Name: ", self.name)
