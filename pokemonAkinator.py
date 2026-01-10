@@ -1,7 +1,7 @@
 #Kylie Lillian Drew Christian
 #Nov 13th, 2024
 #Final Project! Pokemon Akinator.
-
+#KYLIE YOU ARE EDITING THIS ONE
 #imports
 import tkinter as tk
 import tkinter.ttk as ttk
@@ -12,7 +12,8 @@ import pickle as pik
 import math
 from tkinter import messagebox
 import pygame
-
+#if = 1, mode is on
+debugmode = 1
 finalround = False
 
 CPOKEDICT = pik.load(open('my_dict.pkl', 'rb'))
@@ -25,7 +26,7 @@ alolans = []
 hisuians = []
 galarians = []
 
-# The follwing line checks the state oof the window, if the window is active,
+# The follwing line checks the state of the window, if the window is active,
 # it continues inside the if statement
 from pygame import mixer
 if 'normal' == root.state():
@@ -38,8 +39,6 @@ if 'normal' == root.state():
 
 
 root.config(background="#FFCB05")
-
-
 
 for i in range(len(CPOKEDICT) - 1):
     if 'Alolan' in str(CPOKEDICT[i][3]):
@@ -93,32 +92,51 @@ class Question():
         try:
             #To display image, use tk.Photoimage, and set the file equal
             #to the droak png
-            oak_img = tk.PhotoImage(file = 'droak.png')
+            #is this stuff even needed?
+            oak_img = tk.PhotoImage(file = 'end_gif/droak.png')
+            #oak_img = oak_img.subsample(2, 2);
             oak_label = tk.Label(root, image = oak_img)
+            '''
+            oaktalk_img = tk.PhotoImage(file = 'end_gif/droaktalk.png')
+            oaktalk_img = oaktalk_img.subsample(2, 2);
+            oaktalk_label = tk.Label(root, image = oaktalk_img)
+                list2_imgs = [oak_label, oaktalk_label,
+                    oak_label, oaktalk_label,
+                            oak_label, oaktalk_label,
+                            oak_label, oaktalk_label,
+                            oak_label, oaktalk_label]
+            '''
             oak_label.image= oak_img
             oak_label.pack()
             ##This feature helps to ask the question to the user.
             #to display a new question eahc time, we set the text to self.question
             self.ques_label = tk.Label(root, text =self.ques, font=('Times', 16))
-            self.ques_label.pack(pady=20)
-
+            self.ques_label.pack(pady=10)
+            oaktalk_path = 'end_gif/droaktalk.png'
+            oak_path = 'end_gif/droak.png'
 
             # List a lists of pictures through which we will cycle.
             # This list helps going through give Dr. Oak a smooth animation effect
-            list_imgs = ['droak.png', 'droaktalk.png', 'droak.png', 'droaktalk.png',
-                        'droak.png', 'droaktalk.png',
-                         'droak.png', 'droaktalk.png', 'droak.png', 'droaktalk.png']
+            list_imgs = [oak_path, oaktalk_path,
+                oak_path, oaktalk_path,
+                        oak_path, oaktalk_path,
+                        oak_path, oaktalk_path,
+                        oak_path, oaktalk_path]
 
+            listlen = 10
+            if(debugmode == 1):
+                listlen = 1
+
+            #REFACTOR AT SOME POINT
             # This is a for loop to update the picture of Professor Oak on screen.
-            for i in range(10):
+            for i in range(listlen):
                 # Following gets the path of an image and reads it
-                image = Image.open(list_imgs[i])
-                # Helps create an image object
-                photo = ImageTk.PhotoImage(image)
+                image = tk.PhotoImage(file=list_imgs[i])
+                image = image.subsample(2, 2);
                 # This helps set changes on the picture
-                oak_label.config(image=photo)
+                oak_label.config(image=image)
                 # Sets the current picture to the next photo we want
-                oak_label.image = photo
+                oak_label.image = image
                 # bg sets the backgorund color of the label to a yellow color
                 oak_label.config(bg = "#FFCB05")
                 # Makes our changes visible on  the screen
@@ -127,6 +145,7 @@ class Question():
                 root.after(100)
 
         except Exception as e:
+            print("in exceptions")
             self.ques_label = tk.Label(root, text =self.ques, font=('Times', 16))
             self.ques_label.pack(pady=20)
 
@@ -150,15 +169,15 @@ class Pokemon():
         self.type1 = type1
         self.type2 = type2
         self.color = color
-        self.has_mega = 'None' # initialize mega, regional, specialevolve, and dualtype to No, update later
-        self.has_regional = 'None'
-        self.specialevolve = 'Nope'
-        self.dualtype = 'Nope'
+        self.has_mega = 'N/A' # initialize mega, regional, specialevolve, and dualtype to No, update later
+        self.has_regional = 'N/A'
+        self.specialevolve = 'N/A'
+        self.dualtype = 'N/A'
 
         if legs == 'y':
             self.legs = "Legs" # if it has legs, say so!
         else:
-            self.legs = "Nope"
+            self.legs = "N/A"
         # self.dualtype
         if not (type(type2) == float and math.isnan(type2)) == True:
              self.dualtype = 'Dual Type' # if the second type value isn't NaN, it's dual type
@@ -186,52 +205,56 @@ class Pokemon():
             if self.name == i:
                 self.has_mega = 'Mega' # and megas!
 
+	#SETTING IMAGES
+        self.image = 'pokeimages/';
         #specific file paths
         if 'Alolan' in self.name: # alolan file paths
-            self.image ='Alolan'+' '+self.name.split(' ')[0]+'/'+'Alolan'+' '+self.name.split(' ')[0] + '_new.png'
+            self.image +='Alolan_'+self.name.split(' ')[0] + '_new.png'
         elif 'Hisuian' in self.name: # hisuian file paths
-            self.image = 'Hisuian' + ' ' + self.name.split(' ')[0] + '/' + 'Hisuian' + ' ' + self.name.split(' ')[0] + '_new.png'
+            self.image  += 'Hisuian_' + self.name.split(' ')[0] + '_new.png'
         elif 'Galarian' in self.name: # galarian file paths
-            self.image = 'Galarian' + ' ' + self.name.split(' ')[0] + '/' + 'Galarian' + ' ' + self.name.split(' ')[0] + '_new.png'
+            self.image += 'Galarian' + '_' + self.name.split(' ')[0] + '_new.png'
         elif 'Mega' in self.name: # mega file paths
-            self.image = 'Mega' + ' ' + self.name.split(' ')[0] + '/' + 'Mega' + ' ' + self.name.split(' ')[0] + '_new.png'
+            self.image  += 'Mega' + '_' + self.name.split(' ')[0] + '_new.png'
         # Specific pokemon with weird names
         elif 'Deerling' in self.name:
-            self.image = 'Deerling/Deerling_new.png'
+            self.image +='Deerling_new.png'
         elif 'Vivillon' in self.name:
-            self.image = 'Vivillion/Vivillon_new.png'
+            self.image += 'Vivillon_new.png'
         elif 'Pumpkaboo' in self.name:
-            self.image = 'Pumpkaboo/Pumpkaboo_new.png'
+            self.image += 'Pumpkaboo_new.png'
+        elif 'Farfetch' in self.name:
+            self.image += 'Farfetch_d_new.png'
         elif 'Gourgeist' in self.name:
-            self.image = 'Gourgeist/Gourgeist_new.png'
+            self.image += 'Gourgeist_new.png'
         elif 'Minior' in self.name:
-            self.image = 'Minior (Core Form)/Minior (Core Form)_new.png'
+            self.image += 'Minior (Core Form)_new.png'
         elif 'Alcremie' in self.name:
-            self.image = 'Alcremie/Alcremie_new.png'
+            self.image += 'Alcremie_new.png'
         elif 'Dudunsparce' in self.name:
-            self.image = 'Dudunsparce (Two-Segment)/Dudunsparce (Two-Segment)_new.png'
+            self.image += 'Dudunsparce (Two-Segment)_new.png'
         elif 'Ogerpon' in self.name:
-            self.image = 'Ogerpon (Teal Mask)/Ogerpon (Teal Mask)_new.png'
+            self.image += 'Ogerpon (Teal Mask)_new.png'
         elif 'Squawkabilly' in self.name:
-            self.image = ''
+            self.image += ''
         elif 'Gimmighoul' in self.name:
             pass # we don't have a picture on file for gimmighoul
         elif self.name == 'Charizard (Mega X)': # specific weird exceptions
-            self.image = 'Mega Charizard X/Mega Charizard X_new.png'
+            self.image += 'Mega_Charizard_X_new.png'
 
         elif self.name == 'Charizard (Mega Y)':
-            self.image = "Mega Charizard Y/Mega Charizard Y_new.png"
+            self.image += "Mega_Charizard_Y_new.png"
 
         elif self.name == "Mewtwo (Mega X)":
-            self.image = "Mega Mewtwo X/Mega Mewtwo X_new.png"
+            self.image += "Mega_Mewtwo_X_new.png"
 
         elif self.name == "Mewtwo (Mega Y)":
-            self.image = "Mega Mewtwo Y/Mega Mewtwo Y_new.png"
+            self.image += "Mega_Mewtwo_Y_new.png"
 
         elif self.name == 'Terapagos (Stellar)':
-            self.image = 'Terapagos/Terapagos_new.png'
+            self.image += 'erapagos_new.png'
         else:         # Standard file path
-            self.image = self.name + '/' + self.name + '_new' + '.png'
+            self.image += self.name + '_new' + '.png'
 
     def describe(self):
         print("Name: ", self.name)
@@ -367,6 +390,8 @@ def start():
                  'pokeball-13 (dragged).png', 'pokeball-14 (dragged).png', 'pokeball-15 (dragged).png',
                  'pokeball-16 (dragged).png', 'pokeball-17 (dragged).png', 'pokeball-18 (dragged).png',
                  'pokeball-19 (dragged).png', final_poke]
+        for i in range(len(poke_imgs)-1):
+            poke_imgs[i] = "end_gif/" + poke_imgs[i];
 
         # this line destroys the current window
         for w in root.winfo_children():
@@ -518,8 +543,11 @@ start()
 # game window
 
 def on_closing():
+    if debugmode == 1:
+        pygame.mixer.music.stop()
+        root.destroy()
     # If the user clicks on the closing button of the window, it shows a prompt
-    if tk.messagebox.askokcancel("Quit", "Do you really want to quit? :(, is a fun game"):
+    elif tk.messagebox.askokcancel("Quit", "Do you really want to quit? :(, is a fun game"):
         # If yes, the music stops and we destroy the window too
         pygame.mixer.music.stop()
         root.destroy()
