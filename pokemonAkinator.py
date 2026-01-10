@@ -1,7 +1,7 @@
 #Kylie Lillian Drew Christian
 #Nov 13th, 2024
 #Final Project! Pokemon Akinator.
-
+#KYLIE YOU ARE EDITING THIS ONE
 #imports
 import tkinter as tk
 import tkinter.ttk as ttk
@@ -184,52 +184,52 @@ class Pokemon():
             if self.name == i:
                 self.has_mega = 'Mega' # and megas!
 
-	#SETTING IMAGES 
+	#SETTING IMAGES
         self.image = 'pokeimages/';
         #specific file paths
         if 'Alolan' in self.name: # alolan file paths
-            self.image +=Alolan_'+self.name.split(' ')[0] + '_new.png'
+            self.image +='Alolan_'+self.name.split(' ')[0] + '_new.png'
         elif 'Hisuian' in self.name: # hisuian file paths
             self.image  += 'Hisuian_' + self.name.split(' ')[0] + '_new.png'
         elif 'Galarian' in self.name: # galarian file paths
             self.image += 'Galarian' + '_' + self.name.split(' ')[0] + '_new.png'
         elif 'Mega' in self.name: # mega file paths
-            self.image = += 'Mega' + '_' + self.name.split(' ')[0] + '_new.png'
+            self.image  += 'Mega' + '_' + self.name.split(' ')[0] + '_new.png'
         # Specific pokemon with weird names
         elif 'Deerling' in self.name:
-            self.image +=Deerling_new.png'
+            self.image +='Deerling_new.png'
         elif 'Vivillon' in self.name:
-            self.image = 'Vivillion/Vivillon_new.png'
+            self.image += 'Vivillion/Vivillon_new.png'
         elif 'Pumpkaboo' in self.name:
-            self.image = 'Pumpkaboo/Pumpkaboo_new.png'
+            self.image += 'Pumpkaboo/Pumpkaboo_new.png'
         elif 'Gourgeist' in self.name:
-            self.image = 'Gourgeist/Gourgeist_new.png'
+            self.image += 'Gourgeist/Gourgeist_new.png'
         elif 'Minior' in self.name:
-            self.image = 'Minior (Core Form)/Minior (Core Form)_new.png'
+            self.image += 'Minior (Core Form)/Minior (Core Form)_new.png'
         elif 'Alcremie' in self.name:
-            self.image = 'Alcremie/Alcremie_new.png'
+            self.image += 'Alcremie/Alcremie_new.png'
         elif 'Dudunsparce' in self.name:
-            self.image = 'Dudunsparce (Two-Segment)/Dudunsparce (Two-Segment)_new.png'
+            self.image += 'Dudunsparce (Two-Segment)/Dudunsparce (Two-Segment)_new.png'
         elif 'Ogerpon' in self.name:
-            self.image = 'Ogerpon (Teal Mask)/Ogerpon (Teal Mask)_new.png'
+            self.image += 'Ogerpon (Teal Mask)/Ogerpon (Teal Mask)_new.png'
         elif 'Squawkabilly' in self.name:
-            self.image = ''
+            self.image += ''
         elif 'Gimmighoul' in self.name:
             pass # we don't have a picture on file for gimmighoul
         elif self.name == 'Charizard (Mega X)': # specific weird exceptions
-            self.image = 'Mega Charizard X/Mega Charizard X_new.png'
+            self.image += 'Mega Charizard X/Mega Charizard X_new.png'
 
         elif self.name == 'Charizard (Mega Y)':
-            self.image = "Mega Charizard Y/Mega Charizard Y_new.png"
+            self.image += "Mega Charizard Y/Mega Charizard Y_new.png"
 
         elif self.name == "Mewtwo (Mega X)":
-            self.image = "Mega Mewtwo X/Mega Mewtwo X_new.png"
+            self.image += "Mega Mewtwo X/Mega Mewtwo X_new.png"
 
         elif self.name == "Mewtwo (Mega Y)":
-            self.image = "Mega Mewtwo Y/Mega Mewtwo Y_new.png"
+            self.image += "Mega Mewtwo Y/Mega Mewtwo Y_new.png"
 
         elif self.name == 'Terapagos (Stellar)':
-            self.image = 'Terapagos/Terapagos_new.png'
+            self.image += 'Terapagos/Terapagos_new.png'
         else:         # Standard file path
             self.image += self.name + '_new' + '.png'
 
