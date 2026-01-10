@@ -5,7 +5,7 @@
 -fix images in general? (maybe will be fixed when above is done..)
 - figure out how to hide the yes/no win buttons
 -perhaps add a def main():
--Squawkabilly, Gimmighoul is missing from images 
+-Squawkabilly, Gimmighoul Ogerpon, Dudunsparce, Terapagos is missing from images
 
 
 TO FIX
